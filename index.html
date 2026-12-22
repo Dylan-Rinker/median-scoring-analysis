@@ -62,7 +62,15 @@ footer{color:var(--mut);font-size:.8rem;text-align:center;padding:24px}
 [role=tab]{flex:none;scroll-snap-align:start}
 .ynote{color:#c9d6e8;font-size:.8rem}
 .warn{background:var(--lossbg);border:1px solid #ff8182;border-radius:8px;padding:10px 14px;margin:10px 0}
-@media (max-width:640px){[role=tab]{flex:none;padding:8px 14px}[role=tablist]{flex:1;min-width:0}.yearbar .lbl{display:none}}
+@media (max-width:640px){
+.yearbar{position:static}
+.yearbar .wrap{display:block;padding:8px 10px}
+.yearbar .lbl{display:none}
+[role=tablist]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;padding:2px;min-width:0;width:100%}
+[role=tab]{flex:none;min-width:0;width:100%;padding:8px 0;font-size:.95rem;text-align:center}
+.ynote{display:block;margin-top:6px;overflow-wrap:anywhere}
+.medbars{padding:10px 8px 6px;gap:3px}.mb{min-width:0}
+.mb .val{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.62rem;margin-bottom:2px}}
 </style></head><body>
 <nav class="yearbar" aria-label="Season"><div class="wrap"><span class="lbl" id="yearlbl">Season</span>
 <div role="tablist" aria-labelledby="yearlbl" id="tablist"></div><span class="ynote">2022 is not included: its weekly scores could not be verified.</span></div></nav>
@@ -117,7 +125,7 @@ ${D.summary.some(s=>!s.aseed)?`<span>Actual seed &ldquo;&ndash;&rdquo; = no ${y}
 <thead><tr><th>Hyp. seed</th><th class="tm">Team</th><th>Matchup record</th><th>Median record</th><th>Combined record</th><th>Standings pts</th><th>Season PF</th><th>Actual seed</th><th>Movement</th><th>Playoffs</th>${D.B?`<th>Bye (top ${D.B})</th>`:''}</tr></thead><tbody></tbody></table></div>
 </section>
 <section aria-labelledby="${p}-meds"><h2 id="${p}-meds">Weekly league median</h2>
-<div class="medbars" id="${p}-medbars" role="img" aria-label="Bar chart of weekly median scores, ${y}" style="grid-template-columns:repeat(${D.W},1fr)"></div>
+<div class="medbars" id="${p}-medbars" role="img" aria-label="Bar chart of weekly median scores, ${y}" style="grid-template-columns:repeat(${D.W},minmax(0,1fr))"></div>
 </section>
 <section aria-labelledby="${p}-wk"><h2 id="${p}-wk">Week-by-week detail</h2>
 <p style="color:var(--mut);margin:0">Pick a week to see every team's score, matchup, median bonus, and running totals through that week.</p>
